@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BlockLuma'yı indir</title>
+<meta name="description" content="Jelleri yerleştir, patlat, bahçeni büyüt. App Store ve Google Play'de ücretsiz.">
+<meta name="theme-color" content="#2f62e8">
+<link rel="icon" href="simge.png"><link rel="apple-touch-icon" href="simge.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:ui-rounded,"SF Pro Rounded",Nunito,system-ui,-apple-system,Roboto,sans-serif;color:#fff;background:#3a1fb8}
+main{position:relative;min-height:100svh;max-width:560px;margin:auto;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(20px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom));background:url(gokyuzu.webp) 50% 46%/cover}
+main::before{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(#3a1fb800,#3a1fb8e6 34%,#2c1599)}
+main>*{position:relative}
+.logo{width:min(62vw,300px,38svh);height:auto;display:block}
+.alt{width:100%;display:grid;gap:11px;justify-items:center}
+h1{font-size:clamp(21px,6vw,28px);font-weight:900;line-height:1.15;text-wrap:balance;text-shadow:0 2px 0 #1b0a66}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:380px;min-height:62px;padding:10px 20px;border-radius:20px;font-size:21px;font-weight:900;text-decoration:none;color:#3b1c00;background:linear-gradient(#ffdc55,#ffb21f);box-shadow:0 6px 0 #c96a12,0 12px 26px #14064d80}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c96a12}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.iki{color:#fff;background:linear-gradient(#5a43f0,#3f27cf);box-shadow:0 6px 0 #22118a}
+.diger{color:#fff;font-size:15px;font-weight:700;padding:6px}
+small{font-size:13px;line-height:1.45;color:#e9e3ff;max-width:36ch}
+small a{color:inherit}
+[hidden]{display:none}
+@media (max-height:560px){.logo{width:150px}.btn{min-height:50px}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.webp" width="720" height="442" alt="BlockLuma">
+  <div class="alt">
+    <h1 id="baslik">Jelleri yerleştir, patlat, bahçeni büyüt!</h1>
+    <a class="btn" id="ios" href="https://apps.apple.com/app/id6822568424">App Store'dan indir</a>
+    <a class="btn iki" id="android" href="https://play.google.com/store/apps/details?id=dev.jelgame.jel_game&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dstory">Google Play'den indir</a>
+    <a class="diger" id="diger" href="#" hidden>Başka telefon mu kullanıyorsun?</a>
+    <small>Ücretsiz. Reklam ve uygulama içi satın alma içerir. Yaşın küçükse indirmeden önce bir büyüğüne sor. <a href="https://block-puzzle-support-mert-v64.duskynova66.chatgpt.site/privacy-tr.html">Gizlilik</a></small>
+  </div>
+</main>
+<script>
+// Which phone is this? iPads call themselves a Mac, but a Mac has no touch screen.
+function telefon(ua, dokunma) {
+  if (/android/i.test(ua)) return 'android';
+  if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && dokunma > 1)) return 'ios';
+  return '';
+}
+(function () {
+  var hangi = telefon(navigator.userAgent, navigator.maxTouchPoints || 0);
+  if (!hangi) return;
+  var bu = document.getElementById(hangi), oteki = document.getElementById(hangi === 'ios' ? 'android' : 'ios'), diger = document.getElementById('diger');
+  bu.className = 'btn'; oteki.className = 'btn iki'; oteki.hidden = true; diger.hidden = false;
+  diger.onclick = function (e) { e.preventDefault(); oteki.hidden = false; diger.hidden = true; };
+  // Goes to the store by itself once; coming back shows the button instead.
+  var gitti = false;
+  try { gitti = sessionStorage.getItem('gitti'); sessionStorage.setItem('gitti', '1'); } catch (_) {}
+  if (!gitti && !/[?&]dur\b/.test(location.search)) setTimeout(function () { location.href = bu.href; }, 500);
+})();
+</script>
+</body>
+</html>
